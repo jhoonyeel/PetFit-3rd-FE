@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/gif/petfit-intro.gif" width="100%" alt="PetFit intro demo" />
+  <img src="./assets/gif/petfit-intro.gif" width="100%" alt="PetFit intro demo" />
 </p>
 
 **MVP 1.0**
@@ -44,11 +44,11 @@
 
 |            온보딩 - 정보 등록 페이지            |            온보딩 - 루틴 설정 페이지            |                홈 페이지                 |                미완 루틴 모달                 |
 | :---------------------------------------------: | :---------------------------------------------: | :--------------------------------------: | :-------------------------------------------: |
-| ![온보딩 정보 등록](./docs/images/feature1.png) | ![온보딩 루틴 설정](./docs/images/feature2.png) | ![홈 페이지](./docs/images/feature3.png) | ![미완 루틴 모달](./docs/images/feature4.png) |
+| ![온보딩 정보 등록](./assets/images/feature1.png) | ![온보딩 루틴 설정](./assets/images/feature2.png) | ![홈 페이지](./assets/images/feature3.png) | ![미완 루틴 모달](./assets/images/feature4.png) |
 
 |                알람 페이지                 |                달력 페이지                 |             AI 진단 상세 페이지             |                마이 페이지                 |
 | :----------------------------------------: | :----------------------------------------: | :-----------------------------------------: | :----------------------------------------: |
-| ![알람 페이지](./docs/images/feature5.png) | ![달력 페이지](./docs/images/feature6.png) | ![AI 진단 상세](./docs/images/feature7.png) | ![마이 페이지](./docs/images/feature8.png) |
+| ![알람 페이지](./assets/images/feature5.png) | ![달력 페이지](./assets/images/feature6.png) | ![AI 진단 상세](./assets/images/feature7.png) | ![마이 페이지](./assets/images/feature8.png) |
 
 ## 🛠️ 프론트엔드 구조
 
@@ -56,7 +56,7 @@
 
   아래 그림은 클라이언트 세션(RTK)과 서버 데이터(React Query)가 어떻게 분리/연동되는지 보여주는 구조도입니다.
 
-  ![전역상태 관리 구조](./docs/images/global-state.png)
+  ![전역상태 관리 구조](./assets/images/global-state.png)
 
   > Redux Toolkit은 인증 정보와 선택된 반려동물 같은 **클라이언트 세션 상태**를 관리합니다.<br>
   > React Query는 이를 기반으로 루틴/특이사항/알람 데이터를 **서버 데이터 단일 진실원(SSOT)으로** 유지하며, petId 변경 시 자동 refetch를 통해 데이터 일관성을 보장합니다.<br>
@@ -66,7 +66,7 @@
 
   아래 그림은 사용자가 앱에 처음 진입해 주요 기능으로 이동하기까지의 전체 여정을 시각화한 흐름도입니다.
 
-  ![User Flow](./docs/images/user-flow.png)
+  ![User Flow](./assets/images/user-flow.png)
 
   > Access Layer(로그인/온보딩)를 거쳐 Main Layer(홈/알람/달력/AI/마이)로 이동하는 실제 사용자 흐름을 표현했습니다.<br>
   > 기능 목록이 아니라 **사용자 경험 기반 플로우**를 기준으로 구성해, **서비스의 전체 흐름**과 **각 화면에서 발생하는 주요 액션**을 직관적으로 이해할 수 있습니다.
@@ -75,7 +75,7 @@
 
   아래 그림은 OAuth 콜백 이후 앱 내부의 인증 상태 전이를 모델링한 FSM입니다.
 
-  ![인증 FSM](./docs/images/auth-fsm.png)
+  ![인증 FSM](./assets/images/auth-fsm.png)
 
   > Kakao OAuth 인증 이후, Access/Refresh Token 기반의 **세션 유지/재발급/강제 로그아웃 흐름**을 상태 전이로 표현했습니다.<br>
   > `Unauthenticated → Checking → Onboarding → Authenticated`로 이어지는 정상 플로우와, `Token 만료/재발급 실패` 등 오류 발생 시 Return Node(허브 노드) 로 회귀하는 구조를 통해 **예측 가능한 인증 흐름**을 보장합니다.
@@ -87,7 +87,7 @@
 ### 1. 로그인, 반려동물 정보 입력 페이지
 
 <p align="center">
-  <img src="./docs/gif/feature-login.gif" width="100%" alt="Login & onboarding demo" />
+  <img src="./assets/gif/feature-login.gif" width="100%" alt="Login & onboarding demo" />
 </p>
 
 **설명**
@@ -102,7 +102,7 @@
 
 **시퀀스 다이어그램**
 
-![Auth Sequence](./docs/images/seq-auth.png)
+![Auth Sequence](./assets/images/seq-auth.png)
 
 > Kakao OAuth 콜백 이후, 백엔드에서 AT/RT를 발급하고 `isNewUser`, `hasPet`에 따라 온보딩 또는 홈으로 분기되는 흐름을 표현했습니다.<br>
 
@@ -112,8 +112,8 @@
 ### 2. 홈 BriefCard 모달, 달력 페이지
 
 <p align="center">
-  <img src="./docs/gif/feature-brief.gif" width="49%" alt="Home brief modal demo" />
-  <img src="./docs/gif/feature-remark.gif" width="49%" alt="Calendar remark demo" />
+  <img src="./assets/gif/feature-brief.gif" width="49%" alt="Home brief modal demo" />
+  <img src="./assets/gif/feature-remark.gif" width="49%" alt="Calendar remark demo" />
 </p>
 
 **설명**
@@ -134,11 +134,13 @@
 
 ## 🧱 개발 이슈
 
+> 폼과 알람 상태의 MVP1 → MVP2 비교 및 워크트리 재현 방법은 [코드 비교 안내](./docs/README.md)를 참고하세요.
+
 ### 1. 서버 데이터 SSOT 구조 확립
 
 > “서버 데이터는 React Query 캐시 하나만 진실원으로, 모든 화면은 캐시만 바라보도록 구조를 재편했습니다.”
 
-![서버 상태 단일 진실원](./docs/images/issue-ssot-and-ui-edit-state.png)
+![서버 상태 단일 진실원](./assets/images/issue-ssot-and-ui-edit-state.png)
 
 **문제 (MVP 1.0)**
 
@@ -166,7 +168,7 @@
 
 > “유효성 검증, 상태 관리를 도메인 훅으로 단일화하고, Input/Form은 표현만 담당하도록 완전히 분리했습니다.”
 
-![폼 검증 책임 단일화](./docs/images/issue-form-validation-separation.png)
+![폼 검증 책임 단일화](./assets/images/issue-form-validation-separation.png)
 
 **문제 (MVP 1.0)**
 
